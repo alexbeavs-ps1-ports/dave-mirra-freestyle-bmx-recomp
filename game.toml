@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Dave Mirra Freestyle BMX"
+id = "SLES-02740"
+players = 2
+exe = "disc/SLES_027.40"
+disc = "disc/Dave Mirra Freestyle BMX (Europe).cue"
+discs = ["disc/Dave Mirra Freestyle BMX (Europe).cue"]
+disc_serials = ["SLES-02740"]
+load_address = "0x80010000"
+entry_pc = "0x80059774"
+text_size = "0x00078800"
+stack_base = "0x801FFF00"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Dave Mirra Freestyle BMX (Europe) (Track 1).bin"
+cue_name = "Dave Mirra Freestyle BMX (Europe).cue"
+boot_exe = "SLES_027.40"
+known_sizes = [258070848]
+known_md5 = [
+  "86ea68a5ba9fd08f778b79ef220c5916",
+]
+known_sha1 = [
+  "3b466267be2602e747618bf0d5238ef3ce674835",
+]
+known_crc32 = [
+  "2d322252",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Dave Mirra Freestyle BMX Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 2
+required_disc_fp = "d22e22b21931bc86458c37384895c4e1e053f91314439626e8a74ed7524d2ec6"
